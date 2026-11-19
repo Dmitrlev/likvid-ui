@@ -11,17 +11,14 @@ import s from './grayButton.module.css'
 interface I_grayButtonProps {
 	children?: ReactNode
 	className?: string
-	title?: string
 	href?: string
 	disabled?: boolean
 	onClick?: MouseEventHandler<Element>
 }
 
-/* не-liquid кнопка: серая пилюля по токенам кита, без стекла и фаски;
-   ссылка — первичный сценарий, поэтому href рендерит <a> */
 const BaseGrayButton = memo(
 	forwardRef<HTMLElement, I_grayButtonProps>(function GrayButton(props, ref) {
-		const { children, className, title, href, disabled = false, onClick } = props
+		const { children, className, href, disabled = false, onClick } = props
 
 		const handleClick: MouseEventHandler<Element> = (event) => {
 			if (disabled) {
@@ -30,8 +27,6 @@ const BaseGrayButton = memo(
 			}
 			onClick?.(event)
 		}
-
-		const content = title !== undefined ? title : children
 
 		if (href !== undefined) {
 			return (
@@ -42,7 +37,7 @@ const BaseGrayButton = memo(
 					onClick={handleClick}
 					className={cx(s.wrapper, disabled && s.disabled, className)}
 				>
-					{content}
+					{children}
 				</a>
 			)
 		}
@@ -55,7 +50,7 @@ const BaseGrayButton = memo(
 				onClick={handleClick}
 				className={cx(s.wrapper, disabled && s.disabled, className)}
 			>
-				{content}
+				{children}
 			</button>
 		)
 	})
