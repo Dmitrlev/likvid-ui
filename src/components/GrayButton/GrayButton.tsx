@@ -1,5 +1,6 @@
 // Единый рендер через createElement: тег — данные ('a' при href, иначе 'button'),
 // поэтому props и ref раскатываются один раз, без дублирования JSX-веток.
+// Паттерн disabled/aria — дословно как в LiquidButton (идентичность кнопок либы).
 import {
 	createElement,
 	forwardRef,
@@ -37,9 +38,8 @@ const BaseGrayButton = memo(
 			{
 				ref,
 				...(tag === 'a' ? { href } : { type: 'button' }),
-				...(tag === 'a'
-					? { 'aria-disabled': disabled || undefined }
-					: { disabled }),
+				disabled: tag === 'button' ? disabled : undefined,
+				'aria-disabled': disabled && tag !== 'a' ? true : undefined,
 				onClick: handleClick,
 				className: cx(s.wrapper, disabled && s.disabled, className)
 			},
