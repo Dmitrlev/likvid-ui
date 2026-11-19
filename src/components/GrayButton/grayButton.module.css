@@ -1,0 +1,31 @@
+:where(.wrapper) {
+  background: var(--likvid-color-gray);
+  color: var(--likvid-color-main);
+  border: none;
+  appearance: none;
+  border-radius: var(--likvid-radius-pill);
+  corner-shape: initial !important;
+  padding: 0.875rem 1rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  transition: 0.1s ease-in-out;
+}
+
+:where(.wrapper):not(:disabled):active {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+:where(.wrapper):disabled,
+:where(.wrapper).disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

@@ -1,5 +1,7 @@
 export { LiquidContainer } from './components/LiquidContainer/index.js'
 export { LiquidButton, ButtonLoader } from './components/LiquidButton/index.js'
+export { GrayButton } from './components/GrayButton/index.js'
+export type { I_grayButtonProps } from './components/GrayButton/index.js'
 export { NavBarBase } from './components/NavBarBase/index.js'
 export type { I_mobileNavTab } from './components/NavBarBase/index.js'
 export { LiquidRadio } from './components/LiquidRadio/index.js'
