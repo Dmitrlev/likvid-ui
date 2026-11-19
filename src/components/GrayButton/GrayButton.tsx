@@ -1,9 +1,11 @@
+// Единый рендер через createElement: тег — данные ('a' при href, иначе 'button'),
+// поэтому props и ref раскатываются один раз, без дублирования JSX-веток.
 import {
+	createElement,
 	forwardRef,
 	memo,
 	type MouseEventHandler,
-	type ReactNode,
-	type Ref
+	type ReactNode
 } from 'react'
 import { cx } from '../../utils/cx.js'
 import s from './grayButton.module.css'
@@ -28,30 +30,20 @@ const BaseGrayButton = memo(
 			onClick?.(event)
 		}
 
-		if (href !== undefined) {
-			return (
-				<a
-					ref={ref as Ref<HTMLAnchorElement>}
-					href={href}
-					aria-disabled={disabled || undefined}
-					onClick={handleClick}
-					className={cx(s.wrapper, disabled && s.disabled, className)}
-				>
-					{children}
-				</a>
-			)
-		}
+		const tag = href !== undefined ? 'a' : 'button'
 
-		return (
-			<button
-				ref={ref as Ref<HTMLButtonElement>}
-				type="button"
-				disabled={disabled}
-				onClick={handleClick}
-				className={cx(s.wrapper, disabled && s.disabled, className)}
-			>
-				{children}
-			</button>
+		return createElement(
+			tag,
+			{
+				ref,
+				...(tag === 'a' ? { href } : { type: 'button' }),
+				...(tag === 'a'
+					? { 'aria-disabled': disabled || undefined }
+					: { disabled }),
+				onClick: handleClick,
+				className: cx(s.wrapper, disabled && s.disabled, className)
+			},
+			children
 		)
 	})
 )
