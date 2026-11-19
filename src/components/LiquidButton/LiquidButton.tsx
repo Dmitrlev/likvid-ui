@@ -13,7 +13,7 @@ import { ButtonLoader } from './ButtonLoader.js'
 import s from './liquidButton.module.css'
 
 type T_shape = 'pill' | 'widget'
-type T_variant = 'glass' | 'accent' | 'accent-dark' | 'neutral'
+type T_variant = 'glass' | 'accent' | 'accent-dark'
 
 type T_tag = keyof JSX.IntrinsicElements
 
@@ -53,8 +53,7 @@ const SHAPE_CLASS: Record<T_shape, string> = {
 const VARIANT_CLASS: Record<T_variant, string | undefined> = {
 	glass: undefined,
 	accent: s.variantAccent,
-	'accent-dark': s.variantAccentDark,
-	neutral: s.variantNeutral
+	'accent-dark': s.variantAccentDark
 }
 
 const BaseButton = memo(
