@@ -93,6 +93,11 @@
   color: white;
 }
 
+:where(.variantNeutral) {
+  background: var(--likvid-color-gray);
+  color: var(--likvid-color-main);
+}
+
 :where(.wrapperActive) {
   background: #000000a3;
   color: white;
