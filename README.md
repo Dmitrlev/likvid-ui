@@ -26,6 +26,6 @@ range, no `@11` pin needed. npm 7+ installs peers automatically; with yarn or pn
 
 ## Exports
 
-- `likvid-ui` — `LiquidContainer`, `LiquidButton`, `ButtonLoader`, `GrayButton`
+- `likvid-ui` — `LiquidContainer`, `LiquidButton`, `ButtonLoader`, `GrayButton`, `NavListPanel`, `LiquidNavListPanel`
 - `likvid-ui/next` — `NavBarBase`, `LiquidRadio` (requires `next`, `swiper`)
 - `likvid-ui/theme.css` — kit tokens (`@layer likvid.tokens`)

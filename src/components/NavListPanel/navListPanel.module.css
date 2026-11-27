@@ -1,0 +1,77 @@
+.card {
+	overflow: hidden;
+	background: #fff;
+	border-radius: var(--likvid-radius-widget);
+	corner-shape: squircle !important;
+}
+
+.row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 0.875rem 1rem;
+	border: none;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-decoration: none;
+	text-align: start;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transition: background 0.1s ease-in-out;
+}
+
+.row:active {
+	background: var(--likvid-color-gray);
+}
+
+.row:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	left: calc(1rem + 20px + 12px);
+	right: 0;
+	bottom: 0;
+	height: 1px;
+	background: #5353531f;
+}
+
+.icon {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	color: currentColor;
+}
+
+.icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+.label {
+	flex: none;
+	margin: 0;
+	font-size: 0.875rem;
+	font-weight: 500;
+}
+
+.spacer {
+	flex: 1 1 auto;
+}
+
+.trailing {
+	flex: none;
+	font-size: 0.8125rem;
+	color: #535353;
+}
+
+.chevron {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	color: currentColor;
+}
