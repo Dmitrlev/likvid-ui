@@ -4,24 +4,22 @@ import { memo } from 'react'
 import { cx } from '../../utils/cx.js'
 import s from './navListPanel.module.css'
 
-export interface I_navListPanelPanelItem {
+export interface I_navListPanelItem {
 	value: string
 	label: string
 	icon: () => JSX.Element
-	href?: string
+	href: string
 	trailing?: string
 }
 
 interface I_navListPanelProps {
-	items: readonly I_navListPanelPanelItem[]
-	onSelect?: (value: string) => void
+	items: readonly I_navListPanelItem[]
 	className?: string
 	ariaLabel?: string
 }
 
 export const NavListPanel = memo(({
 	items,
-	onSelect,
 	className,
 	ariaLabel
 }: I_navListPanelProps) => {
@@ -57,7 +55,7 @@ export const NavListPanel = memo(({
 					</>
 				)
 
-				return item.href ? (
+				return (
 					<a
 						key={item.value}
 						href={item.href}
@@ -65,15 +63,6 @@ export const NavListPanel = memo(({
 					>
 						{content}
 					</a>
-				) : (
-					<button
-						key={item.value}
-						type='button'
-						className={s.row}
-						onClick={() => onSelect?.(item.value)}
-					>
-						{content}
-					</button>
 				)
 			})}
 		</div>

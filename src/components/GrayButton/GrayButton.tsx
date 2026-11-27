@@ -1,6 +1,6 @@
-// Единый рендер через createElement: тег — данные ('a' при href, иначе 'button'),
-// поэтому props и ref раскатываются один раз, без дублирования JSX-веток.
-// Паттерн disabled/aria — дословно как в LiquidButton (идентичность кнопок либы).
+// Single render via createElement: the tag is data ('a' with href, 'button' otherwise),
+// so props and ref are spread once, with no duplicated JSX branches.
+// The disabled/aria pattern matches LiquidButton verbatim (button identity across the kit).
 import {
 	createElement,
 	forwardRef,
