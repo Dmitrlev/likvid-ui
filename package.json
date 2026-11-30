@@ -1,6 +1,6 @@
 {
   "name": "likvid-ui",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "Likvid UI — a glass React component kit in Apple Liquid Glass style",
   "type": "module",
   "main": "./dist/index.js",
