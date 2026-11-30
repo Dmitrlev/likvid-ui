@@ -1,6 +1,6 @@
 'use client'
 
-import { memo } from 'react'
+import { memo, type ElementType, type ReactNode } from 'react'
 import { cx } from '../../utils/cx.js'
 import s from './navListPanel.module.css'
 
@@ -12,14 +12,24 @@ export interface I_navListPanelItem {
 	trailing?: string
 }
 
+/* contract for a custom link renderer (react-router NavLink, next Link, etc.);
+   pass a component that forwards href/className/children to your router's link */
+export interface I_navListLinkProps {
+	href: string
+	className?: string
+	children?: ReactNode
+}
+
 interface I_navListPanelProps {
 	items: readonly I_navListPanelItem[]
+	linkComponent?: ElementType<I_navListLinkProps>
 	className?: string
 	ariaLabel?: string
 }
 
 export const NavListPanel = memo(({
 	items,
+	linkComponent: LinkComponent = 'a',
 	className,
 	ariaLabel
 }: I_navListPanelProps) => {
@@ -56,13 +66,13 @@ export const NavListPanel = memo(({
 				)
 
 				return (
-					<a
+					<LinkComponent
 						key={item.value}
 						href={item.href}
 						className={s.row}
 					>
 						{content}
-					</a>
+					</LinkComponent>
 				)
 			})}
 		</div>
