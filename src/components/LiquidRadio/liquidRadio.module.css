@@ -82,7 +82,7 @@
 .title {
   position: relative;
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 500;
   transition: 0.2s, color 0s !important;
   text-align: center;

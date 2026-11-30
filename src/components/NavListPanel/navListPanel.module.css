@@ -63,7 +63,7 @@
 .label {
 	flex: none;
 	margin: 0;
-	font-size: 0.875rem;
+	font-size: 1rem;
 	font-weight: 400;
 }
 
@@ -73,7 +73,7 @@
 
 .trailing {
 	flex: none;
-	font-size: 0.8125rem;
+	font-size: 1rem;
 	color: #afafaf;
 }
 
