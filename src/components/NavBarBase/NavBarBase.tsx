@@ -1,8 +1,4 @@
-'use client'
-
-import { memo, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { memo, type ElementType, type MouseEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import cn from 'classnames'
 import classNames from 'classnames'
 import type { Swiper as SwiperType } from 'swiper'
@@ -19,14 +15,30 @@ export interface I_mobileNavTab {
 	onPress?: () => void
 }
 
-interface I_props {
-	tabs: I_mobileNavTab[]
+/* contract for a custom link renderer (react-router NavLink, a router's own Link, etc.);
+   pass a component that forwards href/className/children and the option semantics */
+export interface I_navLinkProps {
+	href: string
+	className?: string
+	children?: ReactNode
+	role?: string
+	onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
+	'aria-selected'?: boolean
 }
 
-export const NavBarBase = memo(({ tabs }: I_props) => {
+interface I_props {
+	tabs: I_mobileNavTab[]
+	pathname?: string
+	onNavigate?: (path: string) => void
+	linkComponent?: ElementType<I_navLinkProps>
+}
 
-	const router = useRouter()
-	const pathname = usePathname()
+export const NavBarBase = memo(({
+	tabs,
+	pathname = '',
+	onNavigate,
+	linkComponent: LinkComponent = 'a'
+}: I_props) => {
 
 	//
 
@@ -56,10 +68,19 @@ export const NavBarBase = memo(({ tabs }: I_props) => {
 		if (!tab?.path) return
 
 		tab.onPress?.()
-		router.push(tab.path)
-	}, [tabs, router])
+		onNavigate?.(tab.path)
+	}, [tabs, onNavigate])
 
-	const onNavigate = (clickIndex: number) => {
+	const handleLinkClick = (event: MouseEvent<HTMLElement>, tab: I_mobileNavTab) => {
+		tab.onPress?.()
+		// without onNavigate the anchor navigates natively; with it we cancel the default and hand the path to the host
+		if (!onNavigate) return
+
+		event.preventDefault()
+		onNavigate(tab.path)
+	}
+
+	const onSlidePointerDown = (clickIndex: number) => {
 		const activeIndex = swiperRef.current?.activeIndex ?? 0
 		const desiredSlideIndex = tabsLength - clickIndex + activeIndex
 
@@ -123,7 +144,7 @@ export const NavBarBase = memo(({ tabs }: I_props) => {
 				onProgress={onProgress}
 			>
 				{slidesCountMap.map((_, index) => (
-					<SwiperSlide key={index} className={s.slide} onPointerDown={() => onNavigate(index + 1)}>
+					<SwiperSlide key={index} className={s.slide} onPointerDown={() => onSlidePointerDown(index + 1)}>
 						{slidesActive === index ? (
 							<div className={cn(s.activeSlide, isTouching && s.activeSlidePress)} />
 						) : null}
@@ -132,12 +153,11 @@ export const NavBarBase = memo(({ tabs }: I_props) => {
 			</Swiper>
 
 			{tabs.map((item, index) => (
-				<Link
+				<LinkComponent
 					key={index}
 					className={classNames(s.item, { [s.itemActive]: !isTouching && index === activeTabIndex })}
 					href={item.path}
-					prefetch={true}
-					onClick={() => item.onPress?.()}
+					onClick={event => handleLinkClick(event, item)}
 				>
 					<div style={{ position: 'relative' }}>
 						<span className={s.itemIcon}>
@@ -145,7 +165,7 @@ export const NavBarBase = memo(({ tabs }: I_props) => {
 						</span>
 					</div>
 					<p className={s.title}>{item.title}</p>
-				</Link>
+				</LinkComponent>
 			))}
 		</nav>
 	)

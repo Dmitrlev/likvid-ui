@@ -1,5 +1,3 @@
-'use client'
-
 import { memo, type ElementType, type ReactNode } from 'react'
 import { cx } from '../../utils/cx.js'
 import { LiquidContainer } from '../LiquidContainer/index.js'
@@ -13,7 +11,7 @@ export interface I_liquidNavListPanelItem {
 	trailing?: string
 }
 
-/* contract for a custom link renderer (react-router NavLink, next Link, etc.);
+/* contract for a custom link renderer (react-router NavLink, a router's own Link, etc.);
    pass a component that forwards href/className/children and the option semantics */
 export interface I_liquidNavListLinkProps {
 	href: string

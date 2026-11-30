@@ -1,7 +1,4 @@
-'use client'
-
-import { memo, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import Link from 'next/link'
+import { memo, type ElementType, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import cn from 'classnames'
 import classNames from 'classnames'
 import type { Swiper as SwiperType } from 'swiper'
@@ -16,12 +13,23 @@ export interface I_liquidRadioItem<T extends string = string> {
 	href: string
 }
 
+/* contract for a custom link renderer (react-router NavLink, a router's own Link, etc.);
+   pass a component that forwards href/className/children and the radio semantics */
+export interface I_liquidRadioLinkProps {
+	href: string
+	className?: string
+	children?: ReactNode
+	role?: string
+	'aria-checked'?: boolean
+}
+
 interface I_liquidRadioProps<T extends string = string> {
 	items: readonly I_liquidRadioItem<T>[]
 	value: T
 	onChange: (value: T) => void
 	ariaLabel?: string
 	className?: string
+	linkComponent?: ElementType<I_liquidRadioLinkProps>
 }
 
 export const LiquidRadio = memo(<T extends string>({
@@ -29,7 +37,8 @@ export const LiquidRadio = memo(<T extends string>({
 	value,
 	onChange,
 	ariaLabel = 'Switch',
-	className
+	className,
+	linkComponent: LinkComponent = 'a'
 }: I_liquidRadioProps<T>) => {
 
 	const activeIndex = useMemo(
@@ -132,16 +141,15 @@ export const LiquidRadio = memo(<T extends string>({
 			</Swiper>
 
 			{items.map((item, index) => (
-				<Link
+				<LinkComponent
 					key={item.value}
 					href={item.href}
-					prefetch={true}
 					role='radio'
 					aria-checked={!isTouching && index === activeIndex}
 					className={classNames(s.item, { [s.itemActive]: !isTouching && index === activeIndex })}
 				>
 					<p className={s.title}>{item.label}</p>
-				</Link>
+				</LinkComponent>
 			))}
 		</div>
 	)

@@ -1,5 +1,3 @@
-'use client'
-
 import { memo, type ElementType, type ReactNode } from 'react'
 import { cx } from '../../utils/cx.js'
 import s from './navListPanel.module.css'
@@ -12,7 +10,7 @@ export interface I_navListPanelItem {
 	trailing?: string
 }
 
-/* contract for a custom link renderer (react-router NavLink, next Link, etc.);
+/* contract for a custom link renderer (react-router NavLink, a router's own Link, etc.);
    pass a component that forwards href/className/children to your router's link */
 export interface I_navListLinkProps {
 	href: string

@@ -1,6 +1,6 @@
 {
   "name": "likvid-ui",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Likvid UI — a glass React component kit in Apple Liquid Glass style",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,10 +23,6 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./next": {
-      "types": "./dist/next.d.ts",
-      "import": "./dist/next.js"
-    },
     "./theme.css": "./dist/theme.css"
   },
   "files": [
@@ -42,15 +38,9 @@
   "license": "MIT",
   "packageManager": "yarn@1.22.22",
   "peerDependencies": {
-    "next": ">=13",
     "react": ">=18",
     "react-dom": ">=18",
     "swiper": ">=11"
-  },
-  "peerDependenciesMeta": {
-    "next": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
