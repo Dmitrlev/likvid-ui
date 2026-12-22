@@ -2,7 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  min-width: 250px; /* мин ширина дропа по Apple 250px; max-content/позиционирование — позже */
+  width: max-content; /* ширина по самому длинному тексту */
+  min-width: 250px; /* мин ширина дропа по Apple 250px */
   -webkit-tap-highlight-color: transparent;
   padding: 0.7rem;
 }
