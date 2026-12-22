@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  width: max-content; /* ширина по самому длинному тексту, без фикс-ширины */
+  width: max-content;
   -webkit-tap-highlight-color: transparent;
   padding: 0.7rem;
 }
