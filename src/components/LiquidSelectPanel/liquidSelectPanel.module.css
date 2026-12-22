@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 0;
+  min-width: 250px; /* мин ширина дропа по Apple 250px; max-content/позиционирование — позже */
   -webkit-tap-highlight-color: transparent;
   padding: 0.7rem;
 }
@@ -10,7 +11,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  padding: 0.5rem 0.75rem;
   margin: 0;
   border: none;
   border-radius: var(--likvid-radius-widget);
@@ -36,49 +37,8 @@
   }
 }
 
-.icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 1.25rem;
-  height: 1.25rem;
-  color: currentColor;
-}
-
-.icon > svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
 .label {
   margin: 0;
   font-size: 1rem;
   font-weight: 400;
-}
-
-.trailing {
-  margin-left: auto;
-  font-size: 1rem;
-  color: #afafaf;
-  transition: color 0.1s ease-in-out;
-}
-
-.rowSelected {
-  background: var(--likvid-color-main);
-  color: #fff;
-}
-
-.rowSelected .trailing {
-  color: #fff;
-}
-
-.rowSelected:active {
-  background: var(--likvid-color-main);
-  filter: brightness(0.95);
-}
-
-.rowSelected:hover {
-  background: var(--likvid-color-main);
-  filter: brightness(0.95);
 }
